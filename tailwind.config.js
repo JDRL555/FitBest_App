@@ -5,8 +5,14 @@ module.exports = {
     "./src/features/**/*.{js,jsx,ts,tsx}",
     "./src/shared/**/*.{js,jsx,ts,tsx}"
   ],
+  presets: [require("nativewind/preset")],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#ba460d",
+        secondary: "#020617"
+      }
+    },
   },
   plugins: [],
 }

@@ -6,5 +6,11 @@ module.exports = defineConfig([
   expoConfig,
   {
     ignores: ['dist/*'],
+    alias: {
+      '@': './',
+      '@s': './src',
+      '@f': './src/features',
+      '@s': './src/shared',
+    },
   },
 ]);
