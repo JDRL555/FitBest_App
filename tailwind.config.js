@@ -10,6 +10,7 @@ module.exports = {
     extend: {
       colors: {
         primary: "#ba460d",
+        "primary-50": "#ba460d44",
         secondary: "#020617"
       }
     },

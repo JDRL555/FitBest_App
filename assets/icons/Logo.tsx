@@ -1,11 +1,18 @@
 import * as React from "react"
 import Svg, { SvgProps, Path } from "react-native-svg"
 
-const LogoIcon = (props: SvgProps, fill: React.CSSProperties['color']) => (
+type Props = {
+  props?: SvgProps,
+  width?: number,
+  height?: number,
+  fill: React.CSSProperties['color'],
+}
+
+const LogoIcon = ({ fill = 'currentColor', width=50, height=50, ...props }: Props) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
-    width={50}
-    height={50}
+    width={width}
+    height={height}
     fill="none"
     viewBox="0 0 24 24"
     {...props}

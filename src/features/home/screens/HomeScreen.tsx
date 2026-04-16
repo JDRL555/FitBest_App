@@ -1,10 +1,18 @@
-import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import Logo from '@/assets/icons/Logo';
 import Background from '@/assets/images/bg.jpg';
-import { LinearGradient } from 'expo-linear-gradient'
 import Button from "@/src/shared/components/Button";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { LinearGradient } from 'expo-linear-gradient';
+import { ImageBackground, Text, View } from "react-native";
+
+type RootStackParamList = {
+  index: undefined;
+  login: undefined;
+};
 
 export default function HomeScreen() {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>()
   return (
     <>
       <ImageBackground
@@ -24,11 +32,14 @@ export default function HomeScreen() {
             tus limites
           </Text>
 
-          <Text className="text-lg text-center text-slate-300 font-semibold mt-5 px-5">
+          <Text className="text-lg text-center text-slate-300 font-semibold mt-5 py-5 px-7">
             Desde registro de tus rutinas y entrenamientos, hasta consejos con IA, obtendras un incremento realista de tu objetivo deseado. <Text className="text-primary">Ingrese ahora para comenzar con los resultados!</Text>
           </Text>
 
-          <Button text="Iniciar sesion" />
+          <Button 
+            text="Iniciar sesion" 
+            onPress={() => navigation.navigate("login")}
+          />
         </View>
 
       </ImageBackground>
